@@ -61,16 +61,27 @@ export default function ChatWidget() {
 
     const generateResponse = (query: string): string => {
         const lowerQuery = query.toLowerCase();
-        if (lowerQuery.includes("video") || lowerQuery.includes("streaming")) {
-            return "Rohit optimized video streaming efficiency by implementing a Reinforcement Learning agent that adapts bitrate in real-time. This resulted in a 40% reduction in buffering events.";
+
+        if (lowerQuery.includes("experience") || lowerQuery.includes("work") || lowerQuery.includes("tcs")) {
+            return "Rohit is a Senior Researcher at TCS Research (since Sept 2021). He has led independent research initiatives, including developing a prediction engine for Post-Quantum Cryptography (94% accuracy) and a patented privacy-preserving IT operations framework.";
         }
-        if (lowerQuery.includes("pii") || lowerQuery.includes("ner") || lowerQuery.includes("privacy")) {
-            return "His PII Detection System achieves 95% precision using a custom Transformer-based model. It can identify names, locations, and emails in unstructured text with high accuracy.";
+        if (lowerQuery.includes("patent") || lowerQuery.includes("privacy")) {
+            return "Rohit holds a granted patent for a 'Method and system for providing data privacy in service operations'. He also built a custom spaCy-based NER model achieving 95% precision for PII detection.";
+        }
+        if (lowerQuery.includes("video") || lowerQuery.includes("streaming") || lowerQuery.includes("rl")) {
+            return "Rohit developed an RL-Optimized Video Streaming Framework for IoT, achieving a 40% improvement in video quality and a 6x reduction in buffering compared to traditional algorithms. He also worked on Multi-Armed Bandit approaches for video search.";
+        }
+        if (lowerQuery.includes("education") || lowerQuery.includes("college")) {
+            return "Rohit holds an MS by Research in CSE from IIT Tirupati (CGPA 8.19) and a BTech in CSE from Hansraj College, Delhi University.";
+        }
+        if (lowerQuery.includes("skills") || lowerQuery.includes("tech")) {
+            return "Rohit's core competencies include PyTorch, TensorFlow, Transformers, LLMs, LangChain, and CrewAI. He specializes in Differential Privacy, RL, and Agentic AI.";
         }
         if (lowerQuery.includes("agent") || lowerQuery.includes("crewai")) {
-            return "Rohit is currently building multi-agent systems using CrewAI. He's exploring how autonomous agents can collaborate to solve complex research tasks.";
+            return "Rohit is currently focused on Multi-Agent Systems using CrewAI. He has mentored 5+ interns on advanced ML techniques and emerging GenAI technologies.";
         }
-        return "That's an interesting question! While I focus on Rohit's technical work, I can tell you he is passionate about building AI systems that solve real-world problems. Try asking about his PII project or video streaming research.";
+
+        return "That's a great question! I can tell you about Rohit's research at TCS, his patent in privacy, his work on RL for video streaming, or his education at IIT Tirupati. What would you like to know?";
     };
 
     return (

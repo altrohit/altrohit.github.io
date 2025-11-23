@@ -10,49 +10,55 @@ import {
   Award,
   Activity,
   Cpu,
+  GraduationCap,
 } from "lucide-react";
 
 import ProjectCard from "@/components/ui/ProjectCard";
 import ChatWidget from "@/components/ChatWidget";
 
+import { MultiAgentVisual } from "@/components/ui/MultiAgentVisual";
+import { TechStack } from "@/components/ui/TechStack";
+
 export default function Home() {
   return (
-    <main className="min-h-screen bg-void-slate relative overflow-hidden font-sans selection:bg-electric-teal selection:text-void-slate">
+    <main className="min-h-screen relative overflow-hidden font-sans selection:bg-electric-teal selection:text-void-slate">
       <ParticleBackground />
-      <Navbar />
-      <ChatWidget />
+      <div className="relative z-10">
+        <Navbar />
+        <ChatWidget />
 
-      <div className="pt-32 pb-20 px-6">
-        <BentoGrid className="max-w-4xl mx-auto md:auto-rows-[20rem]">
-          {items.map((item, i) => (
-            <BentoGridItem
-              key={i}
-              title={item.title}
-              description={item.description}
-              header={item.header}
-              icon={item.icon}
-              className={item.className}
-            />
-          ))}
-        </BentoGrid>
-
-        <section id="projects" className="max-w-4xl mx-auto mt-32">
-          <h2 className="text-3xl font-bold text-starlight mb-8 flex items-center gap-2">
-            <span className="text-electric-teal">~/</span> Selected Projects
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projects.map((project, i) => (
-              <ProjectCard
+        <div id="about" className="pt-32 pb-20 px-6">
+          <BentoGrid className="max-w-4xl mx-auto md:auto-rows-[18rem]">
+            {items.map((item, i) => (
+              <BentoGridItem
                 key={i}
-                title={project.title}
-                description={project.description}
-                tags={project.tags}
-                codeSnippet={project.codeSnippet}
-                demoOutput={project.demoOutput}
+                title={item.title}
+                description={item.description}
+                header={item.header}
+                icon={item.icon}
+                className={item.className}
               />
             ))}
-          </div>
-        </section>
+          </BentoGrid>
+
+          <section id="projects" className="max-w-4xl mx-auto mt-32">
+            <h2 className="text-3xl font-bold text-starlight mb-8 flex items-center gap-2">
+              <span className="text-electric-teal">~/</span> Selected Projects
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {projects.map((project, i) => (
+                <ProjectCard
+                  key={i}
+                  title={project.title}
+                  description={project.description}
+                  tags={project.tags}
+                  codeSnippet={project.codeSnippet}
+                  demoOutput={project.demoOutput}
+                />
+              ))}
+            </div>
+          </section>
+        </div>
       </div>
     </main>
   );
@@ -62,16 +68,16 @@ const items = [
   {
     title: "Rohit Gupta",
     description: (
-      <span className="text-sm">
-        AI Researcher & GenAI Engineer.
+      <span className="text-base text-slate-300">
+        AI/ML Researcher & GenAI Engineer.
         <br />
-        Specializing in Multi-Agent Systems & Large Language Models.
+        Specializing in Privacy-Preserving AI, RL, and Agentic Systems.
       </span>
     ),
     header: (
       <div className="flex flex-1 w-full h-full min-h-[6rem] rounded-xl bg-gradient-to-br from-panel-grey to-void-slate border border-white/10 p-6 flex-col justify-end">
         <h1 className="text-4xl md:text-6xl font-bold text-starlight mb-4">
-          Building the <span className="text-electric-teal">Agentic</span> Future.
+          Researching <span className="text-electric-teal">Privacy</span> & <span className="text-terminal-green">GenAI</span>.
         </h1>
       </div>
     ),
@@ -80,26 +86,21 @@ const items = [
   },
   {
     title: "Current Focus",
-    description: "Building Multi-Agent Systems with CrewAI.",
-    header: (
-      <div className="flex flex-1 w-full h-full min-h-[6rem] rounded-xl bg-panel-grey border border-white/10 flex-col items-center justify-center relative overflow-hidden">
-        <div className="absolute inset-0 bg-electric-teal/5 animate-pulse" />
-        <Activity className="h-12 w-12 text-terminal-green animate-bounce" />
-      </div>
-    ),
+    description: "Transitioning to Generative AI & Multi-Agent Systems.",
+    header: <MultiAgentVisual />,
     icon: <Cpu className="h-4 w-4 text-neutral-500" />,
     className: "md:col-span-1",
   },
   {
     title: "Key Metrics",
-    description: "1 Patent Granted | 95% NER Precision",
+    description: "1 Patent Granted | 4 Publications",
     header: (
       <div className="flex flex-1 w-full h-full min-h-[6rem] rounded-xl bg-panel-grey border border-white/10 flex-col items-center justify-center">
         <div className="text-3xl font-mono font-bold text-electric-teal">
-          95%
+          4+
         </div>
         <div className="text-xs text-muted-grey uppercase tracking-wider mt-1">
-          NER Precision
+          Years Research Exp
         </div>
       </div>
     ),
@@ -107,11 +108,31 @@ const items = [
     className: "md:col-span-1",
   },
   {
+    title: "Education",
+    description: "Masters and Bachelors in CSE from India's top colleges.",
+    header: (
+      <div className="flex flex-1 w-full h-full min-h-[6rem] rounded-xl bg-panel-grey border border-white/10 p-4 flex flex-col justify-center gap-4">
+        <div className="flex flex-col">
+          <span className="text-electric-teal font-bold text-base">MS by Research (CSE)</span>
+          <span className="text-starlight text-sm">IIT Tirupati | 2018 - 2021</span>
+          <span className="text-slate-400 text-xs">CGPA: 8.19</span>
+        </div>
+        <div className="w-full h-[1px] bg-white/10" />
+        <div className="flex flex-col">
+          <span className="text-electric-teal font-bold text-base">BTech in CSE</span>
+          <span className="text-starlight text-sm">Hansraj College, DU | 2013 - 2017</span>
+        </div>
+      </div>
+    ),
+    icon: <GraduationCap className="h-4 w-4 text-neutral-500" />,
+    className: "md:col-span-2",
+  },
+  {
     title: "Connect",
     description: (
       <div className="flex gap-4 mt-2 z-20 relative">
         <a
-          href="https://github.com"
+          href="https://github.com/altrohit"
           target="_blank"
           rel="noopener noreferrer"
           className="hover:text-electric-teal transition-colors"
@@ -119,7 +140,7 @@ const items = [
           <Github className="h-5 w-5" />
         </a>
         <a
-          href="https://linkedin.com"
+          href="https://linkedin.com/in/orhitg"
           target="_blank"
           rel="noopener noreferrer"
           className="hover:text-electric-teal transition-colors"
@@ -137,36 +158,70 @@ const items = [
       </div>
     ),
     icon: <MapPin className="h-4 w-4 text-neutral-500" />,
-    className: "md:col-span-3 md:row-span-1", // Spanning full width at bottom
+    className: "md:col-span-1",
+  },
+  {
+    title: "Tech Stack",
+    description: "Core frameworks and tools for building scalable, privacy-preserving AI systems.",
+    header: <TechStack />,
+    icon: <Brain className="h-4 w-4 text-neutral-500" />,
+    className: "md:col-span-3",
   },
 ];
 
 const projects = [
   {
-    title: "PII Detection System",
+    title: "Privacy-Preserving IT Ops",
     description:
-      "High-precision Named Entity Recognition (NER) system for detecting Personally Identifiable Information in unstructured text.",
-    tags: ["Python", "Transformers", "Spacy"],
-    codeSnippet: "python detect_pii.py --input 'user_data.txt'",
+      "Patented framework for minimizing sensitive data exposure in IT operations using optimization algorithms. Achieved 50%+ reduction in exposure.",
+    tags: ["Optimization", "Privacy", "Patent"],
+    codeSnippet: "python optimize_privacy.py --constraints 'gdpr'",
     demoOutput:
-      "[SUCCESS] Loaded NER model (v2.4)\n[PROCESSING] Scanning 'user_data.txt'...\n[DETECTED] 3 PII entities found:\n  - NAME: 'Rohit Gupta' (0.98)\n  - LOC: 'Pune, India' (0.95)\n  - EMAIL: 'rohit@example.com' (0.99)\n[INFO] Privacy score: 98%",
+      "[INFO] Loading constraints...\n[OPTIMIZING] Minimizing data exposure...\n[SUCCESS] Exposure reduced by 52%.\n[PATENT] Granted: 'Method for providing data privacy...'",
   },
   {
-    title: "Multi-Agent Research Assistant",
+    title: "RL Video Streaming",
     description:
-      "A crew of AI agents that collaboratively research, summarize, and write reports on complex topics.",
-    tags: ["CrewAI", "LangChain", "GPT-4"],
-    codeSnippet: "crewai run --task 'Analyze Quantum Computing'",
+      "Reinforcement Learning model for adaptive bitrate optimization in IoT. Achieved 40% quality improvement and 6x buffer reduction.",
+    tags: ["PyTorch", "RL", "Edge Computing"],
+    codeSnippet: "python train_rl_agent.py --env 'IoT-Stream'",
     demoOutput:
-      "[AGENT: Researcher] Searching ArXiv for latest papers...\n[AGENT: Analyst] Found 15 relevant papers. Synthesizing key findings...\n[AGENT: Writer] Drafting report structure...\n[SUCCESS] Report generated: 'Quantum_Analysis.md'",
+      "[EPOCH 500] Reward: 92.4\n[TEST] Buffer Ratio: 0.5% (6x improvement)\n[INFO] Q-Learning converged.\n[DEPLOY] Model ready for Edge Node.",
   },
   {
-    title: "Video Streaming Optimizer",
+    title: "Multi-Armed Bandit Video Search",
     description:
-      "Adaptive bitrate streaming algorithm optimization using reinforcement learning.",
-    tags: ["PyTorch", "Reinforcement Learning", "FFmpeg"],
-    codeSnippet: "python train_rl_agent.py --env 'Streaming-v0'",
+      "Novel multi-armed bandit approach for efficient video segment discovery across distributed edge nodes. Achieved 90% content discovery rate.",
+    tags: ["Algorithms", "IoT", "Research"],
+    codeSnippet: "python mab_search.py --nodes 50",
     demoOutput:
-      "[EPOCH 100] Reward: 45.2\n[EPOCH 200] Reward: 89.5\n[INFO] Agent converged.\n[TEST] Buffer Ratio: 0.5% (Improved by 40%)\n[SUCCESS] Model saved to 'rl_model.pth'",
+      "[INIT] 50 Edge Nodes detected.\n[SEARCHING] Running MAB policy...\n[FOUND] Segment 'vid_04' on Node 12.\n[STATS] Discovery Rate: 90% (Optimal).",
+  },
+  {
+    title: "Unified Edge Computing Platform",
+    description:
+      "Comprehensive edge computing solution integrating video search and streaming. Demonstrated 23% quality improvement and 60% less switching.",
+    tags: ["Python", "Edge Computing", "Simulation"],
+    codeSnippet: "python run_edge_sim.py --duration 3600",
+    demoOutput:
+      "[SIMULATION] Starting Edge Platform...\n[METRICS] Quality: +23% | Buffer: -4x\n[SWITCHING] Reduced by 60%.\n[SUCCESS] Simulation complete.",
+  },
+  {
+    title: "Custom NER for PII",
+    description:
+      "Developed a custom spaCy-based NER model for automated PII detection, achieving 95% precision on enterprise datasets.",
+    tags: ["spaCy", "NLP", "PII Detection"],
+    codeSnippet: "python detect_pii.py --model 'custom_ner_v1'",
+    demoOutput:
+      "[LOADING] Custom NER Model...\n[SCANNING] 'enterprise_logs.txt'\n[DETECTED] 3 Entities: NAME, EMAIL, IP\n[PRECISION] 95% on validation set.",
+  },
+  {
+    title: "Post-Quantum Crypto ML",
+    description:
+      "ML prediction engine for Post-Quantum Cryptographic performance estimation. Achieved 94% accuracy across hardware configs.",
+    tags: ["ML", "Cryptography", "Research"],
+    codeSnippet: "python predict_pqc.py --algo 'Kyber512'",
+    demoOutput:
+      "[INPUT] Algorithm: Kyber512, CPU: ARMv8\n[PREDICTING] Cycles: 45000\n[ACCURACY] Model confidence: 94%\n[RESULT] Optimal for edge deployment.",
   },
 ];

@@ -45,7 +45,7 @@ export const BentoGridItem = ({
                 <div className="font-sans font-bold text-starlight mb-2 mt-2">
                     {title}
                 </div>
-                <div className="font-sans font-normal text-muted-grey text-xs">
+                <div className="font-sans font-normal text-slate-300 text-sm">
                     {description}
                 </div>
             </div>

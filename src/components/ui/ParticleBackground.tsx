@@ -14,7 +14,7 @@ export default function ParticleBackground() {
         <Particles
             id="tsparticles"
             init={particlesInit}
-            className="absolute inset-0 -z-10"
+            className="absolute inset-0"
             options={{
                 background: {
                     color: {
@@ -26,25 +26,47 @@ export default function ParticleBackground() {
                     events: {
                         onHover: {
                             enable: true,
-                            mode: "grab",
+                            mode: ["grab", "bubble", "attract"], // Connect, Highlight, Follow
+                        },
+                        onClick: {
+                            enable: true,
+                            mode: "push", // Add knowledge/agents
                         },
                         resize: true,
                     },
                     modes: {
                         grab: {
-                            distance: 140,
+                            distance: 200,
                             links: {
                                 opacity: 0.5,
+                                color: "#2DD4BF",
                             },
+                        },
+                        bubble: {
+                            distance: 200,
+                            size: 6,
+                            duration: 2,
+                            opacity: 0.8,
+                        },
+                        attract: {
+                            distance: 200,
+                            duration: 0.4,
+                            easing: "ease-out-quad",
+                            factor: 3,
+                            maxSpeed: 50,
+                            speed: 1,
+                        },
+                        push: {
+                            quantity: 4,
                         },
                     },
                 },
                 particles: {
                     color: {
-                        value: "#4ADE80", // Terminal Green
+                        value: ["#4ADE80", "#2DD4BF", "#94A3B8"], // Terminal Green, Electric Teal, Muted Grey
                     },
                     links: {
-                        color: "#2DD4BF", // Electric Teal
+                        color: "#94A3B8",
                         distance: 150,
                         enable: true,
                         opacity: 0.2,
@@ -56,25 +78,30 @@ export default function ParticleBackground() {
                         outModes: {
                             default: "bounce",
                         },
-                        random: false,
-                        speed: 1,
+                        random: true,
+                        speed: 1.5, // Slightly faster for "active agents" feel
                         straight: false,
+                        attract: {
+                            enable: false,
+                            rotateX: 600,
+                            rotateY: 1200,
+                        },
                     },
                     number: {
                         density: {
                             enable: true,
                             area: 800,
                         },
-                        value: 60,
+                        value: 80, // More agents
                     },
                     opacity: {
                         value: 0.3,
                     },
                     shape: {
-                        type: "circle",
+                        type: ["circle", "triangle"], // Agents and Data points
                     },
                     size: {
-                        value: { min: 1, max: 3 },
+                        value: { min: 1, max: 4 },
                     },
                 },
                 detectRetina: true,

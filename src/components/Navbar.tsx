@@ -7,19 +7,16 @@ export default function Navbar() {
                 <div className="font-mono text-electric-teal font-bold text-lg">
                     &lt;RohitGupta /&gt;
                 </div>
-                <div className="flex items-center gap-8 font-mono text-sm text-muted-grey">
-                    <Link href="#about" className="hover:text-starlight transition-colors">
-                        ~/about
-                    </Link>
-                    <Link href="#research" className="hover:text-starlight transition-colors">
-                        ~/research
-                    </Link>
-                    <Link href="#projects" className="hover:text-starlight transition-colors">
-                        ~/projects
-                    </Link>
-                    <Link href="#contact" className="hover:text-starlight transition-colors">
-                        ~/contact
-                    </Link>
+                <div className="flex gap-6">
+                    {["About", "Projects", "Connect"].map((item) => (
+                        <a
+                            key={item}
+                            href={`#${item.toLowerCase()}`}
+                            className="text-sm md:text-base font-medium text-slate-300 hover:text-electric-teal transition-colors"
+                        >
+                            {item}
+                        </a>
+                    ))}
                 </div>
             </div>
         </nav>

@@ -34,12 +34,12 @@ export default function ProjectCard({
                         <Terminal className="text-electric-teal h-5 w-5" />
                         <h3 className="text-xl font-bold text-starlight">{title}</h3>
                     </div>
-                    <p className="text-muted-grey mb-4">{description}</p>
+                    <p className="text-slate-300 mb-4 text-sm leading-relaxed">{description}</p>
                     <div className="flex flex-wrap gap-2">
                         {tags.map((tag) => (
                             <span
                                 key={tag}
-                                className="px-2 py-1 rounded-md bg-void-slate text-xs font-mono text-electric-teal border border-electric-teal/20"
+                                className="px-2 py-1 rounded-md bg-void-slate text-sm font-mono text-electric-teal border border-electric-teal/20"
                             >
                                 {tag}
                             </span>
