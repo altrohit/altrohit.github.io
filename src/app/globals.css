@@ -1,24 +1,52 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @theme {
-  --color-void-slate: #0F172A;
-  --color-panel-grey: #1E293B;
-  --color-electric-teal: #2DD4BF;
-  --color-terminal-green: #4ADE80;
-  --color-starlight: #F8FAFC;
-  --color-muted-grey: #94A3B8;
+  --color-void-slate: var(--void-slate);
+  --color-panel-grey: var(--panel-grey);
+  --color-electric-teal: var(--electric-teal);
+  --color-terminal-green: var(--terminal-green);
+  --color-starlight: var(--starlight);
+  --color-muted-grey: var(--muted-grey);
 
   --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains-mono);
 }
 
 :root {
-  --background: var(--color-void-slate);
-  --foreground: var(--color-starlight);
+  /* DARK MODE (DEFAULT) - SYNCED WITH LIGHT THEME ACCENTS */
+  --void-slate: #09090b;
+  --panel-grey: #18181b;
+  --electric-teal: #e63333;
+  /* Departika Red */
+  --terminal-green: #38bdf8;
+  /* Vibrant Navy/Blue for Dark Mode Visibility */
+  --starlight: #fafafa;
+  --muted-grey: #71717a;
+
+  --background: var(--void-slate);
+  --foreground: var(--starlight);
+}
+
+.light {
+  /* DEPARTIKA-INSPIRED LIGHT MODE */
+  --void-slate: #ffffff;
+  --panel-grey: #f4f4f5;
+  --electric-teal: #e63333;
+  /* Departika Red */
+  --terminal-green: #103551;
+  /* Departika Navy */
+  --starlight: #252525;
+  /* Departika Dark Gray Text */
+  --muted-grey: #52525b;
+
+  --background: var(--void-slate);
+  --foreground: var(--starlight);
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
